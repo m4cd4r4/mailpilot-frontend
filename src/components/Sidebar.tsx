@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail, Users, List, BarChart3, Settings } from "lucide-react";
+import { Mail, Users, List, BarChart3, LogOut } from "lucide-react";
 import clsx from "clsx";
+import { logout } from "@/lib/auth";
 
 const navItems = [
   { href: "/", label: "Dashboard", icon: BarChart3 },
@@ -15,14 +16,20 @@ const navItems = [
 export function Sidebar() {
   const pathname = usePathname();
 
+  const handleLogout = () => {
+    if (confirm("Are you sure you want to sign out?")) {
+      logout();
+    }
+  };
+
   return (
-    <aside className="w-64 bg-white border-r border-gray-200 min-h-screen p-4">
+    <aside className="w-64 bg-white border-r border-gray-200 min-h-screen p-4 flex flex-col">
       <div className="mb-8">
         <h1 className="text-xl font-bold text-gray-900">MailPilot</h1>
         <p className="text-sm text-gray-500">Email Marketing</p>
       </div>
 
-      <nav className="space-y-1">
+      <nav className="space-y-1 flex-1">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive =
@@ -46,6 +53,15 @@ export function Sidebar() {
           );
         })}
       </nav>
+
+      <button
+        type="button"
+        onClick={handleLogout}
+        className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors mt-auto"
+      >
+        <LogOut className="w-5 h-5" />
+        Sign Out
+      </button>
     </aside>
   );
 }
